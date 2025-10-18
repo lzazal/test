@@ -1,0 +1,94 @@
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+
+
+if not player:FindFirstChild("PlayerGui") then
+    player:WaitForChild("PlayerGui")
+end
+
+local function createIPDisplay()
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "IPDisplay"
+    screenGui.ResetOnSpawn = false
+    screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0, 280, 0, 120)
+    frame.Position = UDim2.new(0.5, -140, 0, 20)
+    frame.AnchorPoint = Vector2.new(0.5, 0)
+    frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    frame.BorderSizePixel = 0
+    frame.Parent = screenGui
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 8)
+    corner.Parent = frame
+    
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(50, 50, 50)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 30, 30))
+    })
+    gradient.Parent = frame
+    
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 30)
+    title.Position = UDim2.new(0, 0, 0, 0)
+    title.BackgroundTransparency = 1
+    title.Text = "Network Information"
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.TextSize = 16
+    title.Font = Enum.Font.GothamBold
+    title.Parent = frame
+    
+    local ipText = Instance.new("TextLabel")
+    ipText.Size = UDim2.new(1, -20, 0, 40)
+    ipText.Position = UDim2.new(0, 10, 0, 40)
+    ipText.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    ipText.BorderSizePixel = 0
+    ipText.Text = "IP: " .. string.format("%d.%d.%d.%d", math.random(89,89), math.random(1,255), math.random(1,255), math.random(1,255))
+    ipText.TextColor3 = Color3.fromRGB(0, 255, 0)
+    ipText.TextSize = 14
+    ipText.Font = Enum.Font.RobotoMono
+    ipText.Parent = frame
+    
+    local corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 4)
+    corner2.Parent = ipText
+    
+    
+  
+    local closeButton = Instance.new("TextButton")
+    closeButton.Size = UDim2.new(0, 80, 0, 25)
+    closeButton.Position = UDim2.new(0.5, -40, 0, 85)
+    closeButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    closeButton.BorderSizePixel = 0
+    closeButton.Text = "Close"
+    closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    closeButton.TextSize = 12
+    closeButton.Font = Enum.Font.Gotham
+    closeButton.Parent = frame
+    
+    local corner3 = Instance.new("UICorner")
+    corner3.CornerRadius = UDim.new(0, 4)
+    corner3.Parent = closeButton
+    
+    closeButton.MouseButton1Click:Connect(function()
+        screenGui:Destroy()
+    end)
+    
+    return screenGui
+end
+
+
+local success, result = pcall(function()
+    local gui = createIPDisplay()
+    gui.Parent = player.PlayerGui
+    print("IP display loaded successfully")
+end)
+
+if not success then
+    warn("Failed to load IP display: " .. tostring(result))
+end
